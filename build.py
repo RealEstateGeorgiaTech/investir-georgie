@@ -55,17 +55,17 @@ SRC = {
  'rs': ('Service des impôts de Géorgie', 'https://www.rs.ge'),
 }
 
-S = Site(domain='https://investir-georgie.com', lang='fr', out=OUT, utm='investir-georgie', theme_css=THEME,
+S = Site(domain='https://investir-georgie.com', lang='fr', out=OUT, name='Investir en Géorgie', theme_css=THEME,
          fonts_href='https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap',
          logo='Investir<span> en </span>Géorgie',
          nav=[('', 'Accueil'), ('batumi/', 'Batoumi'), ('tbilissi/', 'Tbilissi'), ('acheter/', 'Acheter'), ('fiscalite/', 'Fiscalité'),
               ('rendement/', 'Rendement'), ('residence/', 'Titre de séjour'), ('voyager/', 'Vols et séjour'), ('faq/', 'FAQ')],
          labels=dict(home='Accueil', updated='Mis à jour', sources='Sources', crumbs='Fil d\'Ariane', nav='Rubriques', facts_label='Chiffres clés',
                      sources_note='Chaque chiffre indique sa période et sa source. Les analystes mesurent des segments différents : ne comparez que des chiffres d\'une même source.',
-                     draft='Brouillon à valider. Les annonces d\'exemple seront remplacées ; tous les autres chiffres sont sourcés.',
+                     draft='Brouillon à valider. Site masqué aux moteurs de recherche.',
                      disclaimer='Information générale, et non conseil juridique ou fiscal.',
-                     submit='Envoyer la demande', form_draft='Brouillon : le formulaire n\'est pas encore connecté, rien n\'a été envoyé.'),
-         footer_blurb='<b>Investir en Géorgie</b> est un guide en français pour investir dans l\'immobilier géorgien, projet <a href="{BRIK}">Brik</a>.',
+                     submit='Envoyer la demande', form_draft=''),
+         footer_blurb='<b>Investir en Géorgie</b> est un guide en français pour investir dans l\'immobilier géorgien : prix, achat, fiscalité et rendement.',
          footer_cols=[('Villes', [('batumi/', 'Batoumi'), ('tbilissi/', 'Tbilissi')]),
                       ('Investir', [('acheter/', 'Acheter'), ('fiscalite/', 'Fiscalité'), ('rendement/', 'Rendement'), ('residence/', 'Titre de séjour')]),
                       ('Le guide', [('voyager/', 'Vols et séjour'), ('faq/', 'FAQ'), ('a-propos/', 'À propos'), ('contact/', 'Contact'), ('confidentialite/', 'Confidentialité')])],
@@ -97,7 +97,7 @@ def form(extra=''):
 <label>Budget<select name="budget"><option>Moins de 80 000 $</option><option>80 000–150 000 $</option><option>150 000–300 000 $</option><option>Plus de 300 000 $</option></select></label>
 <label>Objectif<select name="goal"><option>Investissement locatif</option><option>Résidence secondaire</option><option>Titre de séjour</option><option>M\'installer en Géorgie</option></select></label>{extra}''')
 
-CTA = lambda c, t='Les biens en Géorgie sur Brik', x='Annonces de promoteurs, d\'agences et de particuliers, filtrables par ville, prix et surface.': S.cta(c, t, x, 'Voir les annonces')
+CTA = lambda c, t='Recevoir une sélection de biens en Géorgie', x='Indiquez votre budget, la ville et votre objectif : nous vous enverrons des biens adaptés.': S.cta(c, t, x, 'Recevoir une sélection')
 usd = lambda n: f'{f(n)} $'
 
 S.page('', 'Investir dans l\'immobilier en Géorgie — guide en français',
@@ -110,16 +110,16 @@ S.page('', 'Investir dans l\'immobilier en Géorgie — guide en français',
 </div></section>
 {S.facts([('1 373 $', 'prix moyen au m² à Tbilissi', 'septembre 2026, TBC Capital'), ('1 408 $', 'prix moyen au m² dans le neuf à Batoumi', 'septembre 2026, Colliers'), ('7,1–8,3 %', 'rendement locatif brut, Batoumi et Tbilissi', '2026, Galt &amp; Taggart, TBC Capital'), ('365 jours', 'de séjour sans visa pour les Français', 'conditions d\'entrée 2026')])}
 <section class="band" id="villes"><div class="wrap two">
- <a class="dcard" href="@/batumi/index.html"><b>Batoumi</b><span class="p">station balnéaire</span><p>Marché porté par les acheteurs étrangers, dont 17 % d'Européens entre janvier et août 2026. Beaucoup de location saisonnière, mais une offre abondante.</p></a>
- <a class="dcard" href="@/tbilissi/index.html"><b>Tbilissi</b><span class="p">capitale</span><p>Marché surtout local, location à l'année, rendement brut d'environ 8,3 %. Écarts de prix importants entre quartiers.</p></a>
+ <a class="dcard" href="@/batumi/"><b>Batoumi</b><span class="p">station balnéaire</span><p>Marché porté par les acheteurs étrangers, dont 17 % d'Européens entre janvier et août 2026. Beaucoup de location saisonnière, mais une offre abondante.</p></a>
+ <a class="dcard" href="@/tbilissi/"><b>Tbilissi</b><span class="p">capitale</span><p>Marché surtout local, location à l'année, rendement brut d'environ 8,3 %. Écarts de prix importants entre quartiers.</p></a>
 </div></section>
 <section class="band alt"><div class="wrap two">
  <div><h2>Les points forts</h2><ul class="txt"><li>Achat simple : un passeport suffit, enregistrement en un à quelques jours ouvrés.</li><li>Pas de droits de mutation, frais d'acquisition de 0,6 à 1,1 % du prix.</li><li>Convention fiscale France–Géorgie depuis 2011.</li><li>Vols directs Paris–Tbilissi et Paris–Koutaïssi.</li></ul></div>
  <div><h2>Les points de vigilance</h2><ul class="txt"><li>Prix et loyers en dollars, coûts en lari : risque de change.</li><li>À Batoumi, forte offre de studios similaires et saisonnalité.</li><li>Pas de garantie publique pour l'achat sur plan.</li><li>Les revenus restent à déclarer en France.</li></ul></div>
 </div></section>
 <section class="band" id="lead"><div class="wrap two">
- <div><h2>Recevoir une sélection</h2><p>Indiquez votre budget et votre objectif : un agent Brik vous enverra des biens adaptés. Votre demande n'est transmise qu'à l'équipe Brik ; voir la {S.a("confidentialite/", "politique de confidentialité")}.</p>
- <p class="sub">Contenu relu par les partenaires de Brik en Géorgie. {S.a("a-propos/", "À propos")}</p></div>
+ <div><h2>Recevoir une sélection</h2><p>Indiquez votre budget et votre objectif : nous vous enverrons des biens adaptés. Le traitement de vos données est décrit dans la {S.a("confidentialite/", "politique de confidentialité")}.</p>
+ <p class="sub">{S.a("a-propos/", "À propos")}</p></div>
  {form()}
 </div></section>''', srcs=['madloba_buy', 'tbc_sep', 'ii_2026', 'gt_kob', 'gpg_buy', 'conv', 'bofip', 'visa', 'fl_tbs', 'fl_kut'])
 
@@ -134,7 +134,7 @@ S.page('batumi/', 'Immobilier à Batoumi — prix par quartier et rendement',
  <div class="prose"><h2>Rendement et risques</h2><p>Le rendement brut est d'environ 7,1 % (juin 2026, Galt &amp; Taggart), contre 8,8 % en 2024. Galt &amp; Taggart signale un important volume d'apart-hôtels en construction, qui peut peser sur les loyers.</p>
  <ul class="check"><li>Le promoteur est propriétaire du terrain, non hypothéqué.</li><li>Le permis de construire correspond au projet.</li><li>Le lot est enregistré comme logement, et non comme chambre d'hôtel.</li><li>Les paiements suivent l'avancement des travaux.</li></ul></div>
 </div></section>
-{CTA('batumi', 'Appartements à Batoumi', 'Une sélection de biens à Batoumi sur Brik.')}''', h1='Immobilier à Batoumi',
+{CTA('batumi', 'Appartements à Batoumi', 'Indiquez votre budget et le quartier souhaité : nous vous enverrons des biens à Batoumi.')}''', h1='Immobilier à Batoumi',
  lede='À Batoumi, 72 % des acheteurs des programmes neufs étudiés étaient étrangers entre janvier et août 2026. Un appartement fini neuf coûte de 1 734 $ à 3 224 $ le m² selon le quartier.',
  srcs=['gt_aug', 'gt_kob', 'gt_sales', 'ii_2026', 'hs_yield', 'oversupply', 'safebuy'])
 
@@ -148,7 +148,7 @@ S.page('tbilissi/', 'Immobilier à Tbilissi — quartiers, prix et rendement',
  <div class="prose"><h2>Le marché en bref</h2><ul class="txt"><li>Prix moyen : 1 373 $ le m² en septembre 2026 (TBC Capital).</li><li>Rendement brut : 8,3 % en août 2026.</li><li>Acheteurs étrangers : environ 12 % des transactions.</li></ul><p>Contrairement à Batoumi, Tbilissi est un marché d'acheteurs locaux et de location à l'année.</p></div>
  <div class="prose"><h2>Ancien ou neuf</h2><p>Une grande partie du marché de seconde main se trouve dans des immeubles d'époque soviétique : faites vérifier la structure et les réseaux par un ingénieur. Le neuf se vend en carcasse noire, blanche ou verte, ou fini. Le contenu de chaque niveau dépend du promoteur.</p></div>
 </div></section>
-{CTA('tbilisi', 'Appartements à Tbilissi', 'Une sélection de biens à Tbilissi sur Brik.')}''', h1='Immobilier à Tbilissi',
+{CTA('tbilisi', 'Appartements à Tbilissi', 'Indiquez votre budget et le quartier souhaité : nous vous enverrons des biens à Tbilissi.')}''', h1='Immobilier à Tbilissi',
  lede='Le m² valait en moyenne 1 373 $ à Tbilissi en septembre 2026. Dans le neuf, les prix vont de 1 146 $ à Gldani à 3 180 $ à Vaké.',
  srcs=['ii_2026', 'tbc_sep', 'geostat_q3', 'korter_frames'])
 
@@ -252,25 +252,25 @@ S.page('faq/', 'Questions fréquentes — investir en Géorgie', 'Réponses cour
  h1='Questions fréquentes', lede='Réponses courtes et liens vers les pages détaillées. Données de novembre 2026.', srcs=['madloba_buy', 'visa', 'ii_2026', 'conv', 'eig'],
  head_extra=f'\n<script type="application/ld+json">{ldq}</script>')
 
-S.page('a-propos/', 'À propos — Investir en Géorgie', 'Qui rédige ce guide, d\'où viennent les données et le lien avec Brik.', [('a-propos/', 'À propos')], f'''
+S.page('a-propos/', 'À propos — Investir en Géorgie', 'Qui exploite ce guide de l\'immobilier géorgien, d\'où viennent les données et comment elles sont mises à jour.', [('a-propos/', 'À propos')], f'''
 <section class="band"><div class="wrap two"><div class="prose"><h2>Le guide</h2><p>Investir en Géorgie est un guide en français pour celles et ceux qui envisagent d'acheter un bien en Géorgie, surtout à Batoumi et Tbilissi.</p>
-<p>Le site fait partie de <a href="{S.brik('about')}">Brik</a>, plateforme immobilière en Géorgie. Les liens vers les annonces et le formulaire mènent au catalogue et à l'agence Brik.</p>
-<h2>Notre méthode</h2><ul class="txt"><li>Chaque chiffre indique sa source et sa période.</li><li>Pas de mélange de séries de prix d'analystes différents.</li><li>Les pages juridiques et fiscales sont relues par les partenaires de Brik en Géorgie.</li></ul></div>
-<div class="prose"><h2>Auteurs</h2><div class="note">Brouillon : noms, photos et expérience des auteurs et relecteurs à ajouter.</div><h2>Une erreur ?</h2><p>Signalez-la via la {S.a("contact/", "page contact")}.</p></div></div></section>''',
- h1='À propos', lede='Un guide en français pour investir dans l\'immobilier géorgien, projet Brik.')
+<p>Si vous envoyez une demande, elle peut être traitée par une agence immobilière avec laquelle nous travaillons.</p>
+<h2>Notre méthode</h2><ul class="txt"><li>Chaque chiffre indique sa source et sa période.</li><li>Pas de mélange de séries de prix d'analystes différents.</li></ul></div>
+<div class="prose"><h2>Qui exploite ce site</h2>{S.identity()}<h2>Une erreur ?</h2><p>Signalez-la via la {S.a("contact/", "page contact")}.</p></div></div></section>''',
+ h1='À propos', lede='Un guide en français pour investir dans l\'immobilier géorgien, avec une source et une période pour chaque chiffre.')
 
-S.page('contact/', 'Contact — Investir en Géorgie', 'Contacter l\'équipe Brik pour un achat immobilier en Géorgie.', [('contact/', 'Contact')], f'''
-<section class="band"><div class="wrap two"><div class="prose"><h2>Écrivez-nous</h2><p>Un agent Brik répond à vos questions sur les villes, les biens et la procédure, et vous envoie une sélection.</p><div class="note">Brouillon : téléphone, messageries, e-mail et adresse seront ajoutés avant le lancement.</div></div>
+S.page('contact/', 'Contact — Investir en Géorgie', 'Poser une question sur un achat immobilier en Géorgie ou recevoir une sélection de biens.', [('contact/', 'Contact')], f'''
+<section class="band"><div class="wrap two"><div class="prose"><h2>Écrivez-nous</h2><p>Nous répondons à vos questions sur les villes et la procédure, et vous envoyons une sélection. Nous ne donnons pas de conseil juridique.</p>{S.identity()}</div>
 {form('<label>Votre question<textarea name="question"></textarea></label>')}</div></section>''', h1='Contact', lede='Posez une question ou demandez une sélection de biens.')
 
-S.page('confidentialite/', 'Politique de confidentialité — Investir en Géorgie', 'Quelles données le site collecte et comment elles sont utilisées.', [('confidentialite/', 'Confidentialité')], '''
-<section class="band"><div class="wrap prose"><div class="note">Brouillon pour relecture juridique : entité, adresse et contact pour les demandes RGPD à ajouter avant le lancement.</div>
+S.page('confidentialite/', 'Politique de confidentialité — Investir en Géorgie', 'Quelles données le site collecte et comment elles sont utilisées.', [('confidentialite/', 'Confidentialité')], f'''
+<section class="band"><div class="wrap prose">{S.identity()}
 <h2>Données collectées</h2><p>Ce que vous saisissez dans le formulaire : nom, coordonnées, ville, budget, objectif et message.</p>
-<h2>Finalité</h2><p>Permettre à un agent Brik de vous contacter et de vous envoyer des biens adaptés. Aucun autre usage sans votre accord.</p>
-<h2>Destinataires</h2><p>L'équipe Brik uniquement. Nous ne vendons pas vos données et ne les transmettons pas à des tiers, sauf obligation légale.</p>
+<h2>Finalité</h2><p>Vous contacter, répondre à votre question et vous envoyer des biens adaptés. Aucun autre usage sans votre accord.</p>
+<h2>Destinataires</h2><p>L'exploitant du site et l'agence immobilière qui prépare votre sélection. Nous ne vendons pas vos données et ne les transmettons à personne d'autre, sauf obligation légale.</p>
 <h2>Durée de conservation</h2><p>Le temps nécessaire pour vous répondre et accompagner votre projet, ou jusqu'à votre demande de suppression.</p>
 <h2>Vos droits</h2><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression.</p>
-<h2>Mesure d'audience</h2><p>Nous pouvons utiliser un outil de mesure d'audience. Les liens vers Brik portent des paramètres indiquant que la visite vient de ce site.</p></div></section>''',
+<h2>Mesure d'audience</h2><p>Nous pouvons utiliser Google Analytics et Yandex Metrica via Google Tag Manager. Ils ne déposent des cookies qu'avec votre accord ; vous pouvez changer d'avis via « Gérer les cookies » en bas de page.</p></div></section>''',
  h1='Politique de confidentialité', lede='Comment nous traitons les données envoyées via le formulaire.')
 
 S.finish()

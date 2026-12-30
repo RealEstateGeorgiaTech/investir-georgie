@@ -1,0 +1,11 @@
+{
+  "name": "investir-georgie",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
