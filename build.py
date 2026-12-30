@@ -255,9 +255,9 @@ S.page('faq/', 'Questions fréquentes — investir en Géorgie', 'Réponses cour
 S.page('a-propos/', 'À propos — Investir en Géorgie', 'Qui exploite ce guide de l\'immobilier géorgien, d\'où viennent les données et comment elles sont mises à jour.', [('a-propos/', 'À propos')], f'''
 <section class="band"><div class="wrap two"><div class="prose"><h2>Le guide</h2><p>Investir en Géorgie est un guide en français pour celles et ceux qui envisagent d'acheter un bien en Géorgie, surtout à Batoumi et Tbilissi.</p>
 <p>Si vous envoyez une demande, elle peut être traitée par une agence immobilière avec laquelle nous travaillons.</p>
-<h2>Notre méthode</h2><ul class="txt"><li>Chaque chiffre indique sa source et sa période.</li><li>Pas de mélange de séries de prix d'analystes différents.</li></ul></div>
+<h2>Notre méthode</h2><ul class="txt"><li>Les chiffres clés indiquent leur source et leur période.</li><li>Pas de mélange de séries de prix d'analystes différents.</li></ul></div>
 <div class="prose"><h2>Qui exploite ce site</h2>{S.identity()}<h2>Une erreur ?</h2><p>Signalez-la via la {S.a("contact/", "page contact")}.</p></div></div></section>''',
- h1='À propos', lede='Un guide en français pour investir dans l\'immobilier géorgien, avec une source et une période pour chaque chiffre.')
+ h1='À propos', lede='Un guide en français pour investir dans l\'immobilier géorgien : prix, quartiers et étapes d\'achat.')
 
 S.page('contact/', 'Contact — Investir en Géorgie', 'Poser une question sur un achat immobilier en Géorgie ou recevoir une sélection de biens.', [('contact/', 'Contact')], f'''
 <section class="band"><div class="wrap two"><div class="prose"><h2>Écrivez-nous</h2><p>Nous répondons à vos questions sur les villes et la procédure, et vous envoyons une sélection. Nous ne donnons pas de conseil juridique.</p>{S.identity()}</div>
