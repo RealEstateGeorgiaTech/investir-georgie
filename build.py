@@ -270,7 +270,7 @@ S.page('confidentialite/', 'Politique de confidentialité — Investir en Géorg
 <h2>Destinataires</h2><p>L'exploitant du site et l'agence immobilière qui prépare votre sélection. Nous ne vendons pas vos données et ne les transmettons à personne d'autre, sauf obligation légale.</p>
 <h2>Durée de conservation</h2><p>Le temps nécessaire pour vous répondre et accompagner votre projet, ou jusqu'à votre demande de suppression.</p>
 <h2>Vos droits</h2><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression.</p>
-<h2>Mesure d'audience</h2><p>Nous pouvons utiliser Google Analytics et Yandex Metrica via Google Tag Manager. Ils ne déposent des cookies qu'avec votre accord ; vous pouvez changer d'avis via « Gérer les cookies » en bas de page.</p></div></section>''',
+<h2>Mesure d'audience</h2><p>Nous utilisons Google Analytics et Yandex Metrica via Google Tag Manager. Ils ne sont activés qu'avec votre accord. Yandex Metrica enregistre aussi la navigation sur la page : clics, défilement et mouvements de la souris. Ce que vous saisissez dans le formulaire n'est pas enregistré. Votre accord est facultatif ; vous pouvez changer d'avis via « Gérer les cookies » en bas de page.</p></div></section>''',
  h1='Politique de confidentialité', lede='Comment nous traitons les données envoyées via le formulaire.')
 
 S.finish()
